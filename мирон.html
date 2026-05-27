@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Семья | Мирон, Ирина, Игорь и кот Вениамин</title>
+    <!-- Подключаем шрифты: расписной, рукописный и современный -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Pacifico&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #a8d895 0%, #5bb8e0 45%, #2a7fb3 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: #1e3a2f;
+            line-height: 1.4;
+        }
+
+        /* === ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ ФОНА: СОСНЫ, НЕРПЫ, ВЕТЕР, РЫБКИ === */
+        .pine-left {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 180px;
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400"><path fill="%232d5a2e" d="M100,40 L130,120 L115,120 L145,190 L125,190 L160,270 L135,270 L170,350 L30,350 L65,270 L40,270 L75,190 L55,190 L85,120 L70,120 Z"/><rect x="92" y="340" width="16" height="60" fill="%238b5a2b"/></svg>') no-repeat bottom;
+            background-size: contain;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .pine-right {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            width: 200px;
+            height: 450px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 450"><path fill="%233a6b3a" d="M110,30 L145,110 L128,110 L160,180 L138,180 L175,260 L148,260 L185,340 L140,340 L180,420 L30,420 L70,340 L25,340 L62,260 L35,260 L72,180 L50,180 L82,110 L65,110 Z"/><rect x="100" y="410" width="18" height="55" fill="%23945c2b"/></svg>') no-repeat bottom;
+            background-size: contain;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .pine-far-left {
+            position: fixed;
+            left: 30px;
+            top: 30px;
+            width: 100px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200"><path fill="%234d7a4b" d="M60,20 L80,70 L70,70 L95,120 L80,120 L105,170 L15,170 L40,120 L25,120 L50,70 L40,70 Z"/><rect x="54" y="165" width="12" height="35" fill="%238b5a2b"/></svg>') no-repeat bottom;
+            background-size: contain;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .pine-far-right {
+            position: fixed;
+            right: 40px;
+            top: 50px;
+            width: 90px;
+            height: 180px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 180"><path fill="%234d7a4b" d="M55,15 L75,65 L63,65 L85,115 L70,115 L92,155 L18,155 L40,115 L25,115 L47,65 L35,65 Z"/><rect x="49" y="150" width="12" height="30" fill="%238b5a2b"/></svg>') no-repeat bottom;
+            background-size: contain;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .nerpa {
+            position: fixed;
+            bottom: 20px;
+            left: 15%;
+            width: 70px;
+            height: 50px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70"><ellipse cx="50" cy="35" rx="40" ry="25" fill="%236b8e6b"/><circle cx="30" cy="28" r="6" fill="%23222"/><circle cx="70" cy="28" r="6" fill="%23222"/><ellipse cx="50" cy="42" rx="8" ry="5" fill="%234a5a3a"/><path d="M15 35 Q5 30 10 25" stroke="%233a5a3a" fill="none" stroke-width="2"/></svg>') no-repeat center;
+            background-size: contain;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 1;
+            animation: nerpaMove 12s infinite ease-in-out;
+        }
+        
+        .nerpa2 {
+            position: fixed;
+            bottom: 60px;
+            right: 12%;
+            width: 85px;
+            height: 60px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80"><ellipse cx="55" cy="40" rx="45" ry="28" fill="%23789a6e"/><circle cx="32" cy="32" r="7" fill="%23222"/><circle cx="78" cy="32" r="7" fill="%23222"/><ellipse cx="55" cy="48" rx="9" ry="6" fill="%234a5a3a"/><path d="M18 42 Q8 35 12 28" stroke="%233a5a3a" fill="none" stroke-width="2"/><ellipse cx="95" cy="50" rx="12" ry="8" fill="%236b8e6b" opacity="0.8"/></svg>') no-repeat center;
+            background-size: contain;
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 1;
+            animation: nerpaMove2 15s infinite ease-in-out;
+        }
+        
+        @keyframes nerpaMove {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            50% { transform: translateX(8px) rotate(2deg); }
+        }
+        @keyframes nerpaMove2 {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            50% { transform: translateX(-6px) rotate(-2deg); }
+        }
+        
+        /* === РЫБКИ НА ФОНЕ === */
+        .fish {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+            animation: fishSwim 18s infinite ease-in-out;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        @keyframes fishSwim {
+            0% { transform: translateX(-50px) translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateX(calc(100vw + 80px)) translateY(30px) rotate(5deg); opacity: 0; }
+        }
+        
+        /* Разные рыбки с разной скоростью */
+        .fish1 { top: 8%; left: -60px; animation-duration: 14s; animation-delay: 0s; }
+        .fish2 { top: 22%; left: -40px; animation-duration: 12s; animation-delay: 3s; font-size: 32px; }
+        .fish3 { top: 35%; left: -70px; animation-duration: 16s; animation-delay: 1s; font-size: 24px; }
+        .fish4 { top: 50%; left: -50px; animation-duration: 13s; animation-delay: 5s; font-size: 30px; }
+        .fish5 { top: 65%; left: -80px; animation-duration: 15s; animation-delay: 2s; font-size: 26px; }
+        .fish6 { top: 80%; left: -45px; animation-duration: 11s; animation-delay: 7s; font-size: 28px; }
+        .fish7 { top: 92%; left: -60px; animation-duration: 17s; animation-delay: 4s; font-size: 22px; }
+        
+        /* Вторая волна рыбок — в обратную сторону (редко) */
+        .fish-back {
+            position: fixed;
+            font-size: 26px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+            animation: fishSwimBack 20s infinite ease-in-out;
+        }
+        
+        @keyframes fishSwimBack {
+            0% { transform: translateX(calc(100vw + 60px)) translateY(0px) scaleX(-1); opacity: 0; }
+            10% { opacity: 0.35; }
+            90% { opacity: 0.35; }
+            100% { transform: translateX(-80px) translateY(40px) scaleX(-1); opacity: 0; }
+        }
+        
+        .fish-back1 { top: 15%; right: -60px; animation-duration: 19s; animation-delay: 2s; }
+        .fish-back2 { top: 45%; right: -50px; animation-duration: 22s; animation-delay: 8s; font-size: 24px; }
+        .fish-back3 { top: 72%; right: -70px; animation-duration: 17s; animation-delay: 5s; font-size: 28px; }
+        
+        .wind-line {
+            position: fixed;
+            background: rgba(255,255,240,0.3);
+            height: 2px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 1;
+            animation: windBlow 8s infinite linear;
+        }
+        @keyframes windBlow {
+            0% { transform: translateX(-100px); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateX(calc(100vw + 100px)); opacity: 0; }
+        }
+        .wind1 { top: 15%; width: 120px; left: -120px; animation-duration: 6s; }
+        .wind2 { top: 28%; width: 80px; left: -80px; animation-duration: 5s; animation-delay: 1s; }
+        .wind3 { top: 45%; width: 150px; left: -150px; animation-duration: 7s; animation-delay: 2s; }
+        .wind4 { top: 62%; width: 100px; left: -100px; animation-duration: 5.5s; animation-delay: 0.5s; }
+        .wind5 { top: 78%; width: 130px; left: -130px; animation-duration: 6.5s; animation-delay: 3s; }
+        
+        .leaf {
+            position: fixed;
+            font-size: 18px;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+            animation: leafFloat 14s infinite linear;
+        }
+        @keyframes leafFloat {
+            0% { transform: translateX(-50px) translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateX(calc(100vw + 50px)) translateY(40px) rotate(360deg); opacity: 0; }
+        }
+        .leaf1 { top: 20%; left: -30px; animation-duration: 12s; }
+        .leaf2 { top: 55%; left: -20px; animation-duration: 15s; animation-delay: 3s; }
+        .leaf3 { top: 70%; left: -40px; animation-duration: 10s; animation-delay: 6s; }
+        
+        body::before {
+            content: "☀️";
+            font-size: 130px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 8s infinite ease-in-out;
+        }
+        body::after {
+            content: "🌼🌻🌸";
+            font-size: 70px;
+            position: absolute;
+            bottom: 20px;
+            left: 10px;
+            opacity: 0.2;
+            pointer-events: none;
+            white-space: pre;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,240,0.7);
+            border-radius: 1000px;
+            filter: blur(8px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .cloud1 { width: 180px; height: 90px; top: 80px; left: 5%; }
+        .cloud2 { width: 250px; height: 110px; bottom: 15%; right: 5%; }
+        .cloud3 { width: 140px; height: 70px; top: 40%; left: 70%; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2, .painted-font {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: rgba(255, 254, 245, 0.94);
+            backdrop-filter: blur(3px);
+            border-radius: 48px;
+            padding: 1.6rem 1.5rem 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(255,215,150,0.8);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -12px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 245, 0.98);
+        }
+        .avatar-icon {
+            background: #ffecb3;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+        }
+        .avatar-icon i {
+            font-size: 3.2rem;
+            color: #e67e22;
+        }
+        .card h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.9rem;
+            color: #bd5a2b;
+            margin-bottom: 0.3rem;
+        }
+        .age-badge {
+            background: #f3b33d;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2b3b2c;
+            margin-bottom: 0.8rem;
+        }
+        .dream-text, .superpower-text {
+            font-size: 1rem;
+            margin: 1rem 0;
+            background: #fff6e0;
+            padding: 0.8rem;
+            border-radius: 28px;
+            line-height: 1.4;
+        }
+        .dream-text i, .superpower-text i {
+            color: #f39c12;
+            margin-right: 6px;
+        }
+        .btn-dream {
+            background: none;
+            border: 2px solid #e6a157;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #c55a2c;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        .gallery-section {
+            background: rgba(252, 243, 211, 0.75);
+            backdrop-filter: blur(3px);
+            border-radius: 64px;
+            padding: 2rem 1.8rem;
+            margin: 2rem 0 2.5rem;
+        }
+        .gallery-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            text-align: center;
+            color: #e67a2b;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .photo-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+        .photo-card:hover {
+            transform: scale(1.02);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-card .caption {
+            padding: 0.8rem;
+            text-align: center;
+            background: #fffaf0;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: #2c5f4a;
+        }
+
+        .mission-block {
+            display: flex;
+            flex-wrap: wrap;
+            background: rgba(231, 245, 211, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 58px;
+            padding: 2rem;
+            margin: 2rem 0;
+            align-items: center;
+            gap: 2rem;
+        }
+        .mission-text {
+            flex: 2;
+            text-align: left;
+        }
+        .mission-text h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #a5582c;
+        }
+        .robot-icon {
+            flex: 1;
+            text-align: center;
+            font-size: 4.5rem;
+            background: #ffdd99;
+            border-radius: 60px;
+            padding: 1rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.2rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            background: rgba(220, 240, 210, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 60px;
+            color: #1b4d3e;
+        }
+        
+        @media (max-width: 680px) {
+            .container { padding: 1rem; }
+            .profile-grid { gap: 1.5rem; }
+            .avatar-icon { width: 80px; height: 80px; }
+            .avatar-icon i { font-size: 2.5rem; }
+            .mission-block { flex-direction: column; text-align: center; }
+            .mission-text { text-align: center; }
+            .pine-left, .pine-right { opacity: 0.2; }
+            .fish, .fish-back { font-size: 20px; opacity: 0.3; }
+        }
+        
+        .wave-underline {
+            width: 70px;
+            height: 5px;
+            background: #ffae70;
+            margin: 0.5rem auto 1rem;
+            border-radius: 10px;
+        }
+        i.fa, i.far, i.fas { margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+<!-- Фоновые декорации -->
+<div class="pine-left"></div>
+<div class="pine-right"></div>
+<div class="pine-far-left"></div>
+<div class="pine-far-right"></div>
+<div class="nerpa"></div>
+<div class="nerpa2"></div>
+
+<!-- РЫБКИ (много) -->
+<div class="fish fish1">🐟</div>
+<div class="fish fish2">🐠</div>
+<div class="fish fish3">🐡</div>
+<div class="fish fish4">🐟</div>
+<div class="fish fish5">🐠</div>
+<div class="fish fish6">🐟</div>
+<div class="fish fish7">🐡</div>
+<div class="fish-back fish-back1">🐠</div>
+<div class="fish-back fish-back2">🐟</div>
+<div class="fish-back fish-back3">🐡</div>
+
+<!-- Ветер и листья -->
+<div class="wind-line wind1"></div>
+<div class="wind-line wind2"></div>
+<div class="wind-line wind3"></div>
+<div class="wind-line wind4"></div>
+<div class="wind-line wind5"></div>
+<div class="leaf leaf1">🍃</div>
+<div class="leaf leaf2">🌿</div>
+<div class="leaf leaf3">🍂</div>
+
+<!-- Облака -->
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<div class="container">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 3rem; font-family: 'Pacifico', cursive; color: #cb6e2e; text-shadow: 4px 4px 0 #ffe2b5;">
+            🌞 Семья у Байкала 🌊
+        </h1>
+        <div class="wave-underline"></div>
+        <p class="handwritten" style="font-size: 1.4rem; color: #2c664b; background: rgba(255,250,200,0.4); display: inline-block; padding: 0 1rem; border-radius: 40px;">любовь, технологии и забота о природе</p>
+    </div>
+
+    <!-- Все члены семьи -->
+    <div class="profile-grid">
+        <!-- Мирон -->
+        <div class="card">
+            <div class="avatar-icon"><i class="fas fa-robot"></i></div>
+            <h3>Мирон</h3>
+            <div class="age-badge"><i class="fas fa-birthday-cake"></i> 12 лет</div>
+            <div class="dream-text">
+                <i class="fas fa-microchip"></i> <strong>Мечта:</strong> создать умного робота, который будет очищать Байкал!
+            </div>
+            <p style="font-size: 0.9rem;">🤖 Мирон собирает прототипы, изучает робототехнику и экологию.</p>
+            <div class="btn-dream"><i class="fas fa-recycle"></i> #ЧистыйБайкал</div>
+        </div>
+
+        <!-- Ирина (мама) -->
+        <div class="card">
+            <div class="avatar-icon"><i class="fas fa-camera-retro"></i></div>
+            <h3>Ирина</h3>
+            <div class="age-badge"><i class="fas fa-star-of-life"></i> суперспособность</div>
+            <div class="superpower-text">
+                <i class="fas fa-camera"></i> <strong>Суперсила:</strong> волшебная съёмка!<br>Запечатлевает душу природы.
+            </div>
+            <p style="font-size: 0.9rem;">📸 Её фото вдохновляют на заботу об экологии Байкала.</p>
+            <div class="btn-dream"><i class="fas fa-image"></i> объектив с душой</div>
+        </div>
+
+        <!-- Игорь (папа) -->
+        <div class="card">
+            <div class="avatar-icon"><i class="fas fa-tools"></i></div>
+            <h3>Игорь</h3>
+            <div class="age-badge"><i class="fas fa-star-of-life"></i> суперспособность</div>
+            <div class="superpower-text">
+                <i class="fas fa-wrench"></i> <strong>Суперсила:</strong> умеет ВСЁ делать!<br>Починит, построит, придумает.
+            </div>
+            <p style="font-size: 0.9rem;">🔧 Папа — главный инженер семьи. Помогает Мирону с роботами и маме с фотовыставками.</p>
+            <div class="btn-dream"><i class="fas fa-hand-sparkles"></i> мастер на все руки</div>
+        </div>
+
+        <!-- Кот Вениамин -->
+        <div class="card">
+            <div class="avatar-icon"><i class="fas fa-cat"></i></div>
+            <h3>Вениамин</h3>
+            <div class="age-badge"><i class="fas fa-paw"></i> 4,5 года</div>
+            <div class="superpower-text">
+                <i class="fas fa-fish"></i> <strong>Способность:</strong> незаметно тырить рыбок из аквариума!
+            </div>
+            <p style="font-size: 0.9rem;">🐱 Хитрый, но обаятельный. Любит наблюдать за рыбками… и иногда ловить их лапой.</p>
+            <div class="btn-dream"><i class="fas fa-ghost"></i> мастер маскировки</div>
+        </div>
+    </div>
+
+    <!-- Галерея фотографий от Ирины -->
+    <div class="gallery-section">
+        <h2 class="gallery-title">📷 кадры от Ирины</h2>
+        <div class="wave-underline"></div>
+        <p style="text-align: center;" class="handwritten">Байкал в объективе нашей семьи</p>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="https://redfair.ru/wa-data/public/blog/img/teatrading_frozen_lake_baikal_photorealistic_15838dbf-c813-4487-a17b-3f5cb9b95d09.jpg" alt="Лёд Байкала" loading="lazy">
+                <div class="caption"><i class="fas fa-ice-cream"></i> «Ледяное шоу Байкала»</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://i.pinimg.com/originals/c4/5b/e8/c45be8e9a93995cd47b38603994b4ef2.png?nii=t" alt="Сосны у Байкала" loading="lazy">
+                <div class="caption"><i class="fas fa-tree"></i> «Сосны у священного моря»</div>
+            </div>
+            <div class="photo-card">
+                <img src="https://storage.yandexcloud.net/storage.yasno.media/nat-geo/images/2021/5/3/a7909f2bde1146d392d30c00246e0430.max-1200x800.jpg" 
+                     alt="Панорама Байкала"
+                     onerror="this.onerror=null; this.src='https://images.pexels.com/photos/21409220/pexels-photo-21409220.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop';"
+                     loading="lazy">
+                <div class="caption"><i class="fas fa-mountain-sun"></i> «Дыхание Байкала»</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Общая история семьи -->
+    <div class="mission-block">
+        <div class="mission-text">
+            <h3><i class="fas fa-seedling"></i> Наша семейная миссия</h3>
+            <p>✨ <strong>Мирон</strong> мечтает о роботе-экологе для Байкала. <strong>Ирина</strong> фотографирует природу и вдохновляет людей. <strong>Игорь</strong> помогает воплощать идеи в жизнь — от починки техники до строительства стендов для фотовыставок. А <strong>кот Вениамин</strong>… ну, он просто создаёт уют и иногда напоминает, что рыбки — это тоже важно! 🐟</p>
+            <p>🤝 Вместе мы верим: технологии + искусство + забота = чистое будущее Байкала.</p>
+            <div style="display: inline-block; background: #ffe1aa; border-radius: 60px; padding: 0.3rem 1.4rem; margin-top: 0.8rem;">
+                <i class="fas fa-recycle"></i> «Робот для чистого Байкала»
+            </div>
+        </div>
+        <div class="robot-icon">
+            <i class="fas fa-robot"></i>
+            <i class="fas fa-water" style="color: #2b8fcd;"></i>
+            <p style="font-size: 0.85rem; font-family: 'Caveat';">чистые волны</p>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-heart" style="color: #e67e22;"></i> Ирина, Игорь, Мирон и кот Вениамин — семья, которая верит в чистоту Байкала и силу мечты <i class="fas fa-camera-retro"></i> <i class="fas fa-tools"></i> <i class="fas fa-robot"></i> <i class="fas fa-cat"></i><br>
+        <span style="font-size: 0.85rem;">лето 2026 | хорошие фотографии + умный робот + папины руки = лучшее будущее</span>
+    </footer>
+</div>
+
+<style>
+    .cloud1, .cloud2, .cloud3 {
+        animation: slowFloat 20s infinite alternate ease-in-out;
+    }
+    @keyframes slowFloat {
+        0% { transform: translateX(0px) translateY(0px); }
+        100% { transform: translateX(20px) translateY(10px); }
+    }
+    .cloud2 { animation-duration: 24s; animation-direction: alternate-reverse; }
+    .cloud3 { animation-duration: 18s; }
+</style>
+</body>
+</html>
